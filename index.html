@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khuzi Developer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- Live Clock + Greeting + Weather Section -->
+<section class="top-section">
+  <h2 id="greeting">Hello, Khuzaima!</h2>
+  <p id="clock">--:--:--</p>
+  <p id="weather">🌤 Loading weather...</p>
+</section>
+
+<script>
+  // ========== CLOCK + GREETING ==========
+  function updateClock() {
+    const now = new Date();
+    const hours = now.getHours();
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    const seconds = String(now.getSeconds()).padStart(2, '0');
+    document.getElementById('clock').textContent = `${hours}:${minutes}:${seconds}`;
+
+    let greetingText;
+    if (hours < 12) greetingText = "🌅 Good Morning, Khuzaima!";
+    else if (hours < 17) greetingText = "☀️ Good Afternoon, Khuzaima!";
+    else if (hours < 20) greetingText = "🌇 Good Evening, Khuzaima!";
+    else greetingText = "🌙 Good Night, Khuzaima!";
+
+    document.getElementById('greeting').textContent = greetingText;
+  }
+  setInterval(updateClock, 1000);
+  updateClock();
+
+  // ========== WEATHER WIDGET ==========
+  const apiKey = "YOUR_API_KEY"; // 🔹 Replace with your OpenWeather API key
+  const weatherElement = document.getElementById("weather");
+
+  function fetchWeather(lat, lon) {
+    fetch(`https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${apiKey}&units=metric`)
+      .then(res => res.json())
+      .then(data => {
+        const temp = Math.round(data.main.temp);
+        const city = data.name;
+        const condition = data.weather[0].main;
+        weatherElement.textContent = `🌤 ${temp}°C — ${city}, ${condition}`;
+      })
+      .catch(() => {
+        weatherElement.textContent = "❌ Weather unavailable";
+      });
+  }
+
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+      pos => fetchWeather(pos.coords.latitude, pos.coords.longitude),
+      () => (weatherElement.textContent = "📍 Location denied")
+    );
+  } else {
+    weatherElement.textContent = "⚠️ Geolocation not supported";
+  }
+
+  // ========== AI VOICE GREETING ==========
+  window.addEventListener("load", () => {
+    const voiceMessage = "Hello guys welcome to my personal page! please explore and have fun!";
+    const speech = new SpeechSynthesisUtterance(voiceMessage);
+    speech.lang = "en-US"; // You can change to "ur-PK" for Urdu accent
+    speech.rate = 1;
+    speech.pitch = 1;
+    window.speechSynthesis.speak(speech);
+    
+  });
+</script>
+
+  <!-- PROFILE SECTION -->
+  <div class="profile">
+    <img src="khuzaima.jpg" alt="Khuzaima" class="profile-pic" />
+    <h1>Hey, I'm <span>Khuzaima</span></h1>
+    <h2 class="typing"></h2> <!-- Typewriter animation -->
+    <p>Web Developer | Future Cybersecurity Expert | Tech Enthusiast</p>
+  </div>
+
+  <!-- ABOUT SECTION -->
+  <div class="first h1">
+    <h1>This Page About Me</h1>
+  </div>
+
+  <div class="firstp">
+    <p>Hello! I'm Khuzaima, a passionate developer who loves creating web applications and exploring new technologies.
+      Welcome to my personal page!</p>
+  </div>
+
+
+<!-- Add Script -->
+<script src="assistant.js"></script>
+
+  <!-- SOCIAL SECTIONS -->
+  <section class="social-card">
+    <div class="social-right">
+      <h2 id="tiktok-title">TikTok</h2>
+      <p class="handle">@itskhuzaima1</p>
+      <div class="actions">
+        <a id="followBtn" class="btn primary" href="https://www.tiktok.com/@itskhuzaima1" target="_blank"
+          rel="noopener noreferrer">Open TikTok</a>
+        <button id="copyBtn" class="btn" aria-label="Copy TikTok username">Copy username</button>
+      </div>
+      <p class="note">Click "Open TikTok" to visit the profile, or copy the username to paste elsewhere.</p>
+    </div>
+  </section>
+
+  <section class="social-card">
+    <div class="social-right">
+      <h2>WhatsApp</h2>
+      <p class="handle">+92 307 2480246</p>
+      <div class="actions">
+        <a class="btn primary" href="https://wa.me/923072480246" target="_blank" rel="noopener noreferrer">Open WhatsApp</a>
+      </div>
+      <p class="note">Click to start chat directly on WhatsApp.</p>
+    </div>
+  </section>
+
+  <section class="social-card">
+    <div class="social-right">
+      <h2>YouTube</h2>
+      <p class="handle">@Khuzaimaposts</p>
+      <div class="actions">
+        <a class="btn primary" href="https://www.youtube.com/@Khuzaimaposts" target="_blank"
+          rel="noopener noreferrer">Open YouTube</a>
+      </div>
+      <p class="note">Click to visit my YouTube channel.</p>
+    </div>
+  </section>
+<!-- Visitor Counter Section -->
+<section class="visitor-counter">
+  <p>👀 You’re visitor <span id="visitorCount">0000</span> today!</p>
+</section>
+
+<script>
+  // Simple fake visitor counter for demo
+  let count = Math.floor(Math.random() * 9000) + 1000; // Random start number
+  const counter = document.getElementById("visitorCount");
+
+  function animateCounter() {
+    let current = 0;
+    const speed = 20; // speed of counting (lower = faster)
+    const increment = Math.ceil(count / 100);
+
+    const interval = setInterval(() => {
+      current += increment;
+      if (current >= count) {
+        current = count;
+        clearInterval(interval);
+      }
+      counter.textContent = current.toString().padStart(4, "0");
+    }, speed);
+  }
+
+  animateCounter();
+</script>
+
+
+
+  <!-- CONTACT FORM -->
+  <section class="contact">
+    <h2>Contact Me</h2>
+    <form action="https://formsubmit.co/2df108d20ee66ce88fca23ea5d9ab565" method="POST">
+      <input type="text" name="name" placeholder="Your Name" required />
+      <input type="email" name="email" placeholder="Your Email" required />
+      <textarea name="message" placeholder="Your Message" required></textarea>
+      <button type="submit" class="btn primary">Send Message</button>
+    </form>
+  </section>
+<div class="tts-box">
+  <h2>🗣️ Speak Anything</h2>
+  <textarea id="speakText" rows="3" placeholder="Type something to speak..."></textarea>
+  <div class="tts-controls">
+    <select id="languageSelect">
+      <option value="en-US">English</option>
+      <option value="ur-PK">Urdu</option>
+    </select>
+    <button id="speakBtn">🔊 Speak</button>
+  </div>
+</div>
+<script>
+  // ----- Text to Speech Feature -----
+  const speakBtn = document.getElementById("speakBtn");
+  const speakText = document.getElementById("speakText");
+  const languageSelect = document.getElementById("languageSelect");
+
+  speakBtn.onclick = () => {
+    const text = speakText.value.trim();
+    if (!text) {
+      alert("Please type something to speak!");
+      return;
+    }
+
+    const lang = languageSelect.value;
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = lang;
+    utter.rate = 1;
+    window.speechSynthesis.speak(utter);
+  };
+</script>
+
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 Khuzaima | All Rights Reserved</p>
+  </footer>
+
+  <!-- TYPEWRITER SCRIPT -->
+  <script>
+  const texts = [
+    "Cybersecurity Enthusiast",
+    "Web Developer",
+    "AI Explorer",
+    "Future Ethical Hacker"
+  ];
+
+  let i = 0;
+  let j = 0;
+  let current = "";
+  let isDeleting = false;
+  const typingElement = document.querySelector(".typing");
+
+  function type() {
+    const full = texts[i];
+    
+    if (isDeleting) {
+      current = full.substring(0, j--);
+    } else {
+      current = full.substring(0, j++);
+    }
+
+    typingElement.innerHTML = current;
+
+    let speed = isDeleting ? 100 : 160; // slower typing speed
+
+    if (!isDeleting && j === full.length) {
+      isDeleting = true;
+      speed = 1200; // pause after finishing a word
+    } else if (isDeleting && j === 0) {
+      isDeleting = false;
+      i = (i + 1) % texts.length;
+      speed = 400; // pause before next word
+    }
+
+    setTimeout(type, speed);
+  }
+
+  type();
+  </script>
+</body>
+</html>
